@@ -1,323 +1,1098 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gerador de Parecer — Impedâncias | COPEL</title>
-<script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
-<style>
-/* Variáveis de cores padrão da identidade visual Copel */
-:root {
-    --copel-orange: #FF6600;
-    --copel-orange-dark: #E65C00;
-    --bg-color: #F4F6F9;
-    --card-bg: #FFFFFF;
-    --text-main: #2C3E50;
-    --text-muted: #7F8C8D;
-    --border-color: #DCE1E5;
-    --input-bg: #FAFCFE;
-    --success-bg: #E8F8F0;
-    --success-text: #0E8F42;
-    --danger-bg: #FDF2F2;
-    --danger-text: #C0392B;
-}
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: 'Segoe UI', Roboto, sans-serif; background: var(--bg-color); color: var(--text-main); line-height: 1.4; }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Parecer — Impedâncias | COPEL</title>
+    <meta name="theme-color" content="#022B4B">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22b%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%3Cstop%20offset=%220%25%22%20stop-color=%22#063963%22/%3E%3Cstop%20offset=%22100%25%22%20stop-color=%22#022B4B%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id=%22s%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%3Cstop%20offset=%220%25%22%20stop-color=%22#FF7A00%22/%3E%3Cstop%20offset=%22100%25%22%20stop-color=%22#EA580C%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%2264%22%20height=%2264%22%20rx=%2214%22%20fill=%22url%28#b%29%22/%3E%3Ccircle%20cx=%2232%22%20cy=%2232%22%20r=%2224%22%20fill=%22url%28#s%29%22%20stroke=%22#FFF%22%20stroke-width=%222%22/%3E%3Cpolyline%20points=%2214,37%2020.5,37%2024,29.5%2029,44%2034.5,29.5%2039.5,44%2043,37%2050,37%22%20fill=%22none%22%20stroke=%22#FFF%22%20stroke-width=%223.4%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3Cpolygon%20points=%2234,12%2026.5,23%2032.5,23%2030,31%2039,20.5%2033.2,20.5%22%20fill=%22#022B4B%22/%3E%3C/svg%3E">
+    <link rel="alternate icon" type="image/png" sizes="64x64" href="data:image/png;base64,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">
+    <link rel="apple-touch-icon" sizes="64x64" href="data:image/png;base64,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">
 
-/* Topo e cabeçalho do sistema */
-.topo { background: var(--copel-orange); height: 65px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
-.topo-brand { display: flex; align-items: center; gap: 15px; }
-.logo { height: 38px; width: auto; object-fit: contain; }
-.titulo { color: #FFF; font-size: 16px; font-weight: 700; border-left: 3px solid rgba(255,255,255,0.6); padding-left: 12px; }
-.badge-sistema { background: rgba(255,255,255,0.2); color: #FFF; padding: 4px 10px; border-radius: 12px; font-size: 10px; font-weight: 700; text-transform: uppercase; }
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Open+Sans:wght@400;600;700;800&display=swap">
+    <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
 
-/* Layout e grid principal */
-.container { width: 96%; max-width: 1400px; margin: 12px auto; padding-bottom: 20px; }
-.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
-.card { background: var(--card-bg); border-radius: 6px; border: 1px solid var(--border-color); overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.02); }
-.card-header { background: var(--card-bg); color: var(--text-main); padding: 10px 14px; font-size: 12px; font-weight: 700; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; gap: 8px; }
-.card-header::before { content: ''; width: 3px; height: 12px; background: var(--copel-orange); border-radius: 2px; }
-.card-body { padding: 12px 14px; }
+    <style>
+        /* ===== IDENTIDADE VISUAL 2.0 — PADRÃO EXECUTIVO CAP / COPEL ===== */
+        :root {
+            --copel-orange: #FF6B00;
+            --copel-orange-dark: #EA580C;
+            --copel-blue-dark: #022B4B;
+            --copel-blue-mid: #063963;
+            --copel-blue-soft: #DCE6F1;
+            --copel-blue-ice: #E8EEF5;
+            --bg-gray: #EDF2F7;
+            --card-bg: #FFFFFF;
+            --text-main: #1E293B;
+            --text-muted: #475569;
+            --border-color: #CBD5E1;
+            --input-bg: #F8FAFC;
+            --yellow-input: #FFFBEB;
+            --yellow-border: #F59E0B;
+            --success-bg: #ECFDF5;
+            --success-text: #15803D;
+            --success-border: #86EFAC;
+            --danger-bg: #FEF2F2;
+            --danger-text: #B91C1C;
+            --danger-border: #FCA5A5;
+            --radius: 12px;
+            --shadow-sm: 0 2px 6px rgba(2, 43, 75, 0.05), 0 8px 22px rgba(2, 43, 75, 0.05);
+            --shadow-hover: 0 4px 12px rgba(2, 43, 75, 0.08), 0 12px 28px rgba(2, 43, 75, 0.09);
+            --ring: 0 0 0 3px rgba(255, 107, 0, 0.22);
+            --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        }
 
-/* Formulários e campos de entrada */
-.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; align-items: center; }
-label { font-size: 11px; font-weight: 600; color: var(--text-main); }
-input, select { width: 100%; height: 30px; padding: 2px 8px; border: 1px solid var(--border-color); border-radius: 4px; background: var(--input-bg); font-size: 12px; color: var(--text-main); transition: 0.2s; }
-input:focus, select:focus { outline: none; border-color: var(--copel-orange); background: #FFF; box-shadow: 0 0 0 2px rgba(255,102,0,0.1); }
-input[readonly] { background: #E9ECEF; color: #495057; cursor: not-allowed; font-weight: 700; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-.info { margin-top: 10px; padding: 6px 10px; background: var(--success-bg); color: var(--success-text); border: 1px solid #C3E6D2; border-radius: 4px; font-size: 10px; font-weight: 700; }
-.info-reprovado { background: var(--danger-bg); color: var(--danger-text); border-color: #F5C6CB; }
+        body {
+            font-family: 'Inter', 'Open Sans', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-gray);
+            background-image:
+                radial-gradient(at 0% 0%, rgba(255, 107, 0, 0.07) 0px, transparent 42%),
+                radial-gradient(at 100% 0%, rgba(4, 56, 96, 0.09) 0px, transparent 48%),
+                radial-gradient(#CBD5E1 0.75px, transparent 0.75px);
+            background-size: 100% 100%, 100% 100%, 22px 22px;
+            background-attachment: fixed;
+            color: var(--text-main);
+            line-height: 1.4;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding-bottom: 24px;
+            -webkit-font-smoothing: antialiased;
+        }
 
-/* Estrutura inline para agrupamento de rótulo à esquerda */
-.input-inline-group { display: flex; align-items: center; gap: 6px; width: 100%; }
-.input-inline-group span { font-size: 10.5px; font-weight: 600; color: var(--text-muted); white-space: nowrap; }
+        /* ===== Cabeçalho Idêntico ao CAP (Cunha Laranja + Azul Marinho) ===== */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: linear-gradient(95deg, #022B4B 0%, #043860 58%, #01223C 100%);
+            color: #FFFFFF;
+            height: 64px;
+            padding: 0 2rem 0 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 3px solid var(--copel-orange);
+            box-shadow: 0 6px 22px rgba(2, 43, 75, 0.28);
+            overflow: hidden;
+        }
 
-/* Seções dinâmicas */
-.campo-condicional { display: none; flex-direction: column; gap: 8px; }
-.campo-condicional.ativo { display: flex !important; }
+        header::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 248px;
+            background: rgba(255, 138, 61, 0.35);
+            clip-path: polygon(0 0, 100% 0, 84% 100%, 0 100%);
+            pointer-events: none;
+            z-index: 1;
+        }
 
-/* Checklist de reprovação */
-.reprovacao-list { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
-.reprovacao-item { display: flex; align-items: flex-start; gap: 8px; font-size: 11px; }
-.reprovacao-item input[type="checkbox"] { width: 14px; height: 14px; margin-top: 2px; cursor: pointer; }
+        .header-brand {
+            display: flex;
+            align-items: center;
+            height: 100%;
+            gap: 14px;
+            position: relative;
+            z-index: 2;
+        }
 
-/* Bloco do Parecer Final e botões no topo */
-.parecer { background: var(--card-bg); border-radius: 6px; border: 1px solid var(--border-color); overflow: hidden; }
-.parecer-header { padding: 8px 14px; font-size: 12px; font-weight: 700; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; background: #F9FAFC; }
-.parecer-titulo { display: flex; align-items: center; gap: 8px; }
-.parecer-titulo::before { content: ''; width: 3px; height: 12px; background: var(--copel-orange); border-radius: 2px; }
-.botoes { display: flex; gap: 8px; align-items: center; }
+        .header-orange-wedge {
+            height: 100%;
+            min-width: 235px;
+            padding: 0 44px 0 2rem;
+            background: linear-gradient(135deg, #FF7A00 0%, #FF6B00 65%, #EA580C 100%);
+            clip-path: polygon(0 0, 100% 0, 84% 100%, 0 100%);
+            display: flex;
+            align-items: center;
+        }
 
-textarea { width: 100%; height: 260px; border: none; resize: vertical; padding: 12px; background: #FAFCFE; font-family: 'Consolas', 'Courier New', monospace; font-size: 12px; color: #2C3E50; line-height: 1.4; }
-textarea:focus { outline: none; }
+        .logo {
+            height: 38px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+            filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.16));
+        }
 
-/* Estilização dos botões */
-button { background: var(--copel-orange); color: white; border: none; border-radius: 4px; padding: 6px 14px; cursor: pointer; font-weight: 600; font-size: 11px; transition: 0.2s; }
-button:hover { background: var(--copel-orange-dark); }
-button.btn-secondary { background: #6C7A89; }
-button.btn-secondary:hover { background: #5A6573; }
-button.btn-danger { background: #E74C3C; }
-button.btn-danger:hover { background: #C0392B; }
+        .header-logo-fallback {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            color: #FFFFFF;
+        }
 
-/* Notificação Toast (Aviso sem clique) */
-.toast {
-    visibility: hidden;
-    min-width: 240px;
-    background-color: #2C3E50;
-    color: #FFF;
-    text-align: center;
-    border-radius: 4px;
-    padding: 10px 16px;
-    position: fixed;
-    z-index: 1000;
-    right: 24px;
-    bottom: 24px;
-    font-size: 12px;
-    font-weight: 600;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
-    border-left: 4px solid var(--copel-orange);
-    opacity: 0;
-    transition: opacity 0.3s, visibility 0.3s;
-}
-.toast.show {
-    visibility: visible;
-    opacity: 1;
-}
+        .header-titles {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
 
-.sub-header { font-size: 11px; font-weight: 700; color: var(--copel-orange); margin-top: 8px; margin-bottom: 4px; border-bottom: 1px dashed var(--border-color); padding-bottom: 2px; grid-column: span 2; }
-.footer-credits { text-align: center; font-size: 11px; color: var(--text-muted); margin-top: 15px; }
+        .titulo {
+            font-size: 1.1rem;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+            color: #FFFFFF;
+            line-height: 1.15;
+        }
 
-@media(max-width: 900px) { .grid, .form-grid { grid-template-columns: 1fr; } .sub-header { grid-column: span 1; } }
-</style>
+        .header-sub {
+            font-size: 0.71rem;
+            font-weight: 500;
+            color: #CBD5E1;
+            letter-spacing: 0.02em;
+            margin-top: 2px;
+        }
+
+        .header-badges {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .badge-update {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 107, 0, 0.18);
+            color: #FFBA82;
+            border: 1px solid rgba(255, 122, 26, 0.5);
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+
+        .pulse-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #FF7A1A;
+            box-shadow: 0 0 0 0 rgba(255, 122, 26, 0.7);
+            animation: pulseGlow 2s infinite;
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 0 0 rgba(255, 122, 26, 0.7); }
+            70% { box-shadow: 0 0 0 6px rgba(255, 122, 26, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 122, 26, 0); }
+        }
+
+        .badge-sistema {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            color: #FFFFFF;
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 10.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        /* ===== Container Principal e Barra de Busca na Planilha por UC ===== */
+        .container {
+            width: 96%;
+            max-width: 1418px;
+            margin: 14px auto 0;
+            flex: 1;
+        }
+
+        .uc-search-bar {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            border-left: 5px solid var(--copel-orange);
+            border-radius: var(--radius);
+            box-shadow: 0 4px 16px rgba(2, 43, 75, 0.06);
+            padding: 11px 16px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .uc-search-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .uc-search-icon-box {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background: var(--copel-blue-ice);
+            border: 1px solid #CBD5E1;
+            color: var(--copel-blue-mid);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .uc-search-title {
+            font-size: 0.84rem;
+            font-weight: 800;
+            color: var(--copel-blue-dark);
+            letter-spacing: -0.005em;
+        }
+
+        .uc-search-desc {
+            font-size: 0.73rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .uc-search-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .uc-search-input-wrap {
+            position: relative;
+            width: 240px;
+        }
+
+        .uc-search-input-wrap svg {
+            position: absolute;
+            left: 11px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #64748B;
+            width: 15px;
+            height: 15px;
+            pointer-events: none;
+        }
+
+        .uc-search-input {
+            width: 100%;
+            height: 36px;
+            padding: 6px 12px 6px 34px !important;
+            border: 1.5px solid #CBD5E1;
+            border-radius: 9px;
+            background: #F8FAFC;
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--copel-blue-dark);
+            transition: all 0.18s ease;
+        }
+
+        .uc-search-input::placeholder {
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            color: #94A3B8;
+        }
+
+        .uc-search-input:focus {
+            border-color: var(--copel-orange);
+            background: #FFFFFF;
+            box-shadow: var(--ring);
+            outline: none;
+        }
+
+        /* Botão Split Azul Marinho + Laranja estilo CAP */
+        .btn-buscar-uc {
+            height: 36px;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 0 15px;
+            border: 1px solid #022B4B;
+            border-left: 4px solid var(--copel-orange);
+            border-radius: 9px;
+            background: linear-gradient(100deg, #063963 0%, #022B4B 100%);
+            color: #FFFFFF;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(2, 43, 75, 0.2);
+            transition: all 0.18s ease;
+        }
+
+        .btn-buscar-uc svg {
+            color: #FF8A3D;
+            transition: transform 0.18s ease, color 0.18s ease;
+        }
+
+        .btn-buscar-uc:hover {
+            background: linear-gradient(100deg, #FF6B00 0%, #EA580C 38%, #043860 100%);
+            border-color: #EA580C;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(2, 43, 75, 0.28);
+        }
+
+        .btn-buscar-uc:hover svg {
+            color: #FFFFFF;
+            transform: scale(1.08);
+        }
+
+        .uc-search-feedback {
+            width: 100%;
+            display: none;
+            align-items: center;
+            gap: 8px;
+            margin-top: 4px;
+            padding: 7px 12px;
+            border-radius: 8px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            background: #FFFBEB;
+            border: 1px solid #FDE68A;
+            border-left: 4px solid #F59E0B;
+            color: #92400E;
+        }
+
+        .uc-search-feedback.ativo {
+            display: flex;
+        }
+        .uc-search-feedback.sucesso {
+            background: #ECFDF5;
+            border-color: #86EFAC;
+            border-left-color: #16A34A;
+            color: #15803D;
+        }
+        .uc-search-feedback.erro {
+            background: #FEF2F2;
+            border-color: #FCA5A5;
+            border-left-color: #DC2626;
+            color: #B91C1C;
+        }
+
+        /* ===== Grid Principal e Cards estilo CAP ===== */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .card, .parecer {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            padding: 1.05rem 1.2rem;
+            transition: box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .card:hover, .parecer:hover {
+            box-shadow: var(--shadow-hover);
+            border-color: #94A3B8;
+        }
+
+        .card-header, .parecer-header {
+            background: linear-gradient(90deg, #E2E8F0 0%, #EEF2F6 60%, #F8FAFC 100%);
+            border: 1px solid #CBD5E1;
+            border-left: 5px solid var(--copel-orange);
+            border-radius: 8px;
+            padding: 7px 12px;
+            margin-bottom: 0.9rem;
+            font-size: 0.79rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--copel-blue-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-body {
+            padding: 0;
+        }
+
+        /* ===== Formulários e Inputs ===== */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 0.92fr 1.08fr;
+            gap: 9px 12px;
+            align-items: center;
+        }
+
+        label {
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        input, select {
+            width: 100%;
+            height: 33px;
+            padding: 4px 10px;
+            border: 1.5px solid #CBD5E1;
+            border-radius: 8px;
+            background: var(--input-bg);
+            font-size: 0.81rem;
+            font-weight: 600;
+            color: #0F172A;
+            font-family: inherit;
+            transition: all 0.18s ease;
+        }
+
+        input::placeholder {
+            color: #94A3B8;
+            font-weight: 400;
+        }
+
+        input:hover:not([readonly]), select:hover {
+            border-color: #94A3B8;
+            background: #FFFFFF;
+        }
+
+        input:focus:not([readonly]), select:focus {
+            outline: none;
+            border-color: var(--copel-orange);
+            background: #FFFFFF;
+            box-shadow: var(--ring);
+        }
+
+        /* Campos numéricos / técnicos com fonte monoespaçada */
+        .mono-field {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        /* Destaque sutil no Protocolo (SS) chave da integração */
+        input#protocoloSS {
+            background: var(--yellow-input);
+            border-color: #FCD34D;
+            font-family: var(--font-mono);
+            font-weight: 800;
+            color: var(--copel-blue-dark);
+            letter-spacing: 0.02em;
+        }
+
+        input#protocoloSS:focus {
+            background: #FFFFFF;
+            border-color: var(--copel-orange);
+            box-shadow: var(--ring);
+        }
+
+        input[readonly] {
+            background: var(--copel-blue-ice) !important;
+            border: 1px solid #CBD5E1 !important;
+            color: var(--copel-blue-dark) !important;
+            font-family: var(--font-mono);
+            font-weight: 800;
+            cursor: default;
+        }
+
+        /* Banners de Status (Aprovado / Indeferido) */
+        .info {
+            margin-top: 12px;
+            padding: 8px 12px;
+            background: var(--success-bg);
+            color: var(--success-text);
+            border: 1px solid var(--success-border);
+            border-left: 4px solid #16A34A;
+            border-radius: 8px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #16A34A;
+            flex-shrink: 0;
+        }
+
+        .info-reprovado {
+            background: var(--danger-bg);
+            color: var(--danger-text);
+            border-color: var(--danger-border);
+            border-left-color: #DC2626;
+        }
+
+        .info-reprovado::before {
+            background: #DC2626;
+        }
+
+        /* Estrutura inline para agrupamento de rótulo à esquerda (Ajustes do Religador) */
+        .input-inline-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            width: 100%;
+        }
+
+        .input-inline-group span {
+            font-size: 0.71rem;
+            font-weight: 700;
+            color: var(--copel-blue-mid);
+            white-space: nowrap;
+        }
+
+        .input-inline-group input {
+            font-family: var(--font-mono);
+            text-align: center;
+            padding: 4px 6px;
+        }
+
+        /* Subtítulos Internos do Card 2 */
+        .sub-header {
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: var(--copel-blue-dark);
+            background: var(--copel-blue-soft);
+            border-left: 3.5px solid var(--copel-orange);
+            padding: 5px 10px;
+            border-radius: 6px;
+            margin-top: 6px;
+            margin-bottom: 2px;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            grid-column: span 2;
+        }
+
+        .sub-header:first-child {
+            margin-top: 0;
+        }
+
+        /* Seções dinâmicas */
+        .campo-condicional {
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .campo-condicional.ativo {
+            display: flex !important;
+        }
+
+        /* Checklist de reprovação */
+        .reprovacao-list {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            margin-top: 4px;
+        }
+
+        .reprovacao-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            font-size: 0.79rem;
+            font-weight: 600;
+            color: var(--text-main);
+            padding: 8px 10px;
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .reprovacao-item:hover {
+            background: #FEF2F2;
+            border-color: #FECACA;
+        }
+
+        .reprovacao-item input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            margin-top: 1px;
+            accent-color: var(--copel-orange);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        /* ===== Bloco do Parecer Final e Botões de Ação ===== */
+        .parecer {
+            margin-bottom: 6px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 250px;
+            border: 1.5px solid #CBD5E1;
+            border-radius: 10px;
+            resize: vertical;
+            padding: 12px 14px;
+            background: #F8FAFC;
+            font-family: var(--font-mono);
+            font-size: 0.79rem;
+            color: #0F172A;
+            line-height: 1.48;
+            transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--copel-orange);
+            background: #FFFFFF;
+            box-shadow: var(--ring);
+        }
+
+        .botoes {
+            padding-top: 12px;
+            margin-top: 10px;
+            border-top: 1px solid #E2E8F0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        /* Botões no padrão CAP */
+        button.btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            border-radius: 10px;
+            border: none;
+            background: linear-gradient(135deg, #FF7A00 0%, #FF6B00 60%, #EA580C 100%);
+            color: #FFFFFF;
+            box-shadow: 0 4px 14px rgba(255, 107, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+            padding: 9px 18px;
+            font-size: 0.81rem;
+            font-weight: 800;
+            letter-spacing: 0.01em;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        button.btn-primary:hover {
+            background: linear-gradient(135deg, #FF6B00 0%, #C2410C 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(255, 107, 0, 0.36);
+        }
+
+        button.btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            border-radius: 10px;
+            background: #FFFFFF;
+            color: var(--copel-blue-dark);
+            border: 1px solid #CBD5E1;
+            box-shadow: 0 1px 2px rgba(2, 43, 75, 0.05);
+            padding: 9px 16px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        button.btn-secondary:hover {
+            background: var(--copel-blue-ice);
+            border-color: #94A3B8;
+        }
+
+        button.btn-danger {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            border-radius: 10px;
+            background: #FEE2E2;
+            color: #B91C1C;
+            border: 1px solid #FECACA;
+            padding: 9px 16px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-left: auto;
+            transition: all 0.18s ease;
+        }
+
+        button.btn-danger:hover {
+            background: #EF4444;
+            color: #FFFFFF;
+            border-color: #EF4444;
+        }
+
+        /* ===== Rodapé Corporativo Idêntico ao CAP ===== */
+        footer {
+            width: 96%;
+            max-width: 1418px;
+            margin: 1rem auto 0;
+        }
+
+        .app-footer-inner {
+            position: relative;
+            background: linear-gradient(90deg, #F8FAFC 0%, #E8EEF5 60%, #F1F5F9 100%);
+            border: 1px solid #CBD5E1;
+            border-radius: 10px;
+            padding: 10px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(2, 43, 75, 0.04);
+        }
+
+        .app-footer-inner::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 90px;
+            height: 6px;
+            background: linear-gradient(90deg, transparent 0%, #FF7A00 40%, #EA580C 100%);
+        }
+
+        .app-ft-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 800;
+            color: #EA580C;
+            font-size: 0.8rem;
+            letter-spacing: 0.02em;
+        }
+
+        .app-footer-inner p {
+            color: var(--copel-blue-dark);
+            font-weight: 600;
+            font-size: 0.74rem;
+            margin: 0;
+        }
+
+        /* Responsividade */
+        @media (max-width: 960px) {
+            .grid, .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .sub-header {
+                grid-column: span 1;
+            }
+            header {
+                padding: 0 1rem 0 0;
+            }
+            .header-sub, .badge-update, header::before {
+                display: none;
+            }
+            .header-orange-wedge {
+                min-width: auto;
+                padding: 0 24px 0 1rem;
+            }
+            .uc-search-controls, .uc-search-input-wrap {
+                width: 100%;
+            }
+            .btn-buscar-uc {
+                width: 100%;
+                justify-content: center;
+            }
+            button.btn-danger {
+                margin-left: 0;
+            }
+        }
+    </style>
 </head>
 <body>
 
-<!-- Cabeçalho Visual -->
-<header class="topo">
-    <div class="topo-brand">
-        <img src="logo.png" class="logo" alt="Logo Copel" onerror="this.style.display='none'">
-        <div class="titulo">Gerador de Parecer — Impedâncias</div>
-    </div>
-    <div class="badge-sistema">ANÁLISE DE PROJETOS DA MEDIÇÃO</div>
-</header>
+    <!-- Cabeçalho Visual Padrão CAP / COPEL -->
+    <header>
+        <div class="header-brand">
+            <div class="header-orange-wedge">
+                <img src="logo.png" class="logo" alt="COPEL" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'">
+                <span class="header-logo-fallback" style="display:none">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h6v6H4V4zm10 0h6v6h-6V4zM4 14h6v6H4v-6zm10 0h6v6h-6v-6z" opacity=".35"/><path d="M11 2l3 7h-6l3-7zm0 20l-3-7h6l-3 7zM2 11l7-3v6l-7-3zm20 0l-7 3V8l7 3z"/></svg>
+                    COPEL
+                </span>
+            </div>
+            <div class="header-titles">
+                <div class="titulo">Gerador de Parecer &mdash; Impedâncias</div>
+                <div class="header-sub">Parâmetros de Curto-Circuito e Proteção a Montante &bull; Integração CAP</div>
+            </div>
+        </div>
+        <div class="header-badges">
+            <span class="badge-update"><span class="pulse-dot"></span>Análise de Projetos da Medição</span>
+            <span class="badge-sistema">COPEL DIS</span>
+        </div>
+    </header>
 
-<div class="container">
-    <div class="grid">
-        <!-- Card 1: Identificação do Pedido -->
-        <div class="card">
-            <div class="card-header">IDENTIFICAÇÃO E STATUS DO PROTOCOLO</div>
-            <div class="card-body">
-                <div class="form-grid">
-                    <label>Status da Solicitação*</label>
-                    <select id="statusSolicitacao" onchange="atualizarCampos()">
-                        <option value="APROVADO">APROVADO</option>
-                        <option value="REPROVADO">REPROVADO (INDEFERIDO)</option>
-                    </select>
-
-                    <label id="lblNumUC">Número da UC (caso exista)</label>
-                    <input id="numUC">
-
-                    <label>Nº Referência Elétrica Copel*</label>
-                    <div style="display: flex; gap: 4px;">
-                        <select id="tipoRefEletrica" style="width: 45%;">
-                            <option value="Transformador">Transformador</option>
-                            <option value="Chave de rede">Chave de rede</option>
-                            <option value="Coordenada UTM(X,Y)">Coordenada UTM(X,Y)</option>
-                        </select>
-                        <input id="refEletricaValor" style="width: 55%;">
-                    </div>
-
-                    <label>Localidade*</label>
-                    <input id="localidade">
-
-                    <label>Protocolo Viabilidade (caso exista)</label>
-                    <input id="protocoloViabilidade">
-
-                    <label>Tensão Base*</label>
-                    <select id="tensao" onchange="calcularCurtos()">
-                        <option value="" disabled selected>Selecione...</option>
-                        <option value="13,8 kV">13,8 kV</option>
-                        <option value="34,5 kV">34,5 kV</option>
-                    </select>
+    <div class="container">
+        <!-- Barra de Consulta Rápida na Planilha pelo Número da UC -->
+        <div class="uc-search-bar">
+            <div class="uc-search-info">
+                <div class="uc-search-icon-box">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
                 </div>
-                <div id="infoStatus" class="info">SISTEMA EM MODO DE APROVAÇÃO TÉCNICA (GERAÇÃO DE PARÂMETROS)</div>
+                <div>
+                    <div class="uc-search-title">Consulta de Impedâncias na Planilha por UC</div>
+                    <div class="uc-search-desc">Localize estudos anteriores cadastrados no Office 365 informando o número da Unidade Consumidora.</div>
+                </div>
+            </div>
+            <div class="uc-search-controls">
+                <div class="uc-search-input-wrap">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    <input type="text" id="buscaPlanilhaUC" class="uc-search-input" inputmode="numeric" placeholder="Digite o nº da UC..." oninput="this.value=this.value.replace(/\D/g,'')" onkeydown="if(event.key==='Enter'){event.preventDefault();buscarImpedanciasPorUC();}">
+                </div>
+                <button type="button" class="btn-buscar-uc" onclick="buscarImpedanciasPorUC()" title="Buscar parâmetros de impedância e religador vinculados a esta UC na planilha Office 365">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                    <span>Buscar na Planilha por UC</span>
+                </button>
+            </div>
+            <div id="avisoBuscaUC" class="uc-search-feedback" role="status">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+                <span id="avisoBuscaUCTexto">Integração Office 365 pendente de conexão com a URL do Power Automate.</span>
             </div>
         </div>
 
-        <!-- Card 2: Parâmetros do Protocolo -->
-        <div class="card">
-            <div class="card-header" id="tituloCard2">PARÂMETROS DE CURTO-CIRCUITO E PROTEÇÃO</div>
-            <div class="card-body">
-                
-                <!-- Conteúdo Aprovado -->
-                <div id="secaoAprovado" class="campo-condicional ativo">
+        <div class="grid">
+            <!-- Card 1: Identificação do Pedido -->
+            <div class="card">
+                <div class="card-header">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA580C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    <span>IDENTIFICAÇÃO E STATUS DO PROTOCOLO</span>
+                </div>
+                <div class="card-body">
                     <div class="form-grid">
-                        <div class="sub-header">IMPEDÂNCIAS EM p.u. (POTÊNCIA BASE: 100 MVA)</div>
+                        <label for="statusSolicitacao">Status da Solicitação*</label>
+                        <select id="statusSolicitacao" onchange="atualizarCampos()">
+                            <option value="APROVADO">APROVADO</option>
+                            <option value="REPROVADO">REPROVADO (INDEFERIDO)</option>
+                        </select>
 
-                        <label>Seq. Positiva - R1 (p.u.)*</label>
-                        <input id="r1" oninput="calcularCurtos()">
+                        <label for="protocoloSS">Protocolo (SS)*</label>
+                        <input type="text" id="protocoloSS" inputmode="numeric" maxlength="20" placeholder="Ex: 20266508375047" oninput="this.value=this.value.replace(/\D/g,'')">
 
-                        <label>Seq. Positiva - X1 (p.u.)*</label>
-                        <input id="x1" oninput="calcularCurtos()">
+                        <label id="lblNumUC" for="numUC">Número da UC (caso exista)</label>
+                        <input type="text" id="numUC" class="mono-field" inputmode="numeric" placeholder="Ex: 12345678" oninput="this.value=this.value.replace(/\D/g,'')">
 
-                        <label>Seq. Zero - R0 (p.u.)*</label>
-                        <input id="r0" oninput="calcularCurtos()">
-
-                        <label>Seq. Zero - X0 (p.u.)*</label>
-                        <input id="x0" oninput="calcularCurtos()">
-
-                        <label>Curto Trifásico (A)*</label>
-                        <input id="curtoTrifasico" readonly tabindex="-1">
-
-                        <label>Curto Fase-Terra (A)*</label>
-                        <input id="curtoFaseTerra" readonly tabindex="-1">
-
-                        <div class="sub-header">PROTEÇÃO A MONTANTE (RELIGADOR)</div>
-
-                        <label>Nº Operacional Religador*</label>
-                        <input id="numReligador">
-
-                        <label>OPR Nº*</label>
-                        <input id="oprNum">
-
-                        <label>Ajuste de Fase</label>
+                        <label for="refEletricaValor">Nº Referência Elétrica Copel*</label>
                         <div style="display: flex; gap: 6px;">
-                            <div class="input-inline-group">
-                                <span>Corrente:</span>
-                                <input id="corrFase">
-                            </div>
-                            <div class="input-inline-group">
-                                <span>Curva:</span>
-                                <input id="curvaFase">
-                            </div>
+                            <select id="tipoRefEletrica" style="width: 46%;">
+                                <option value="Transformador">Transformador</option>
+                                <option value="Chave de rede">Chave de rede</option>
+                                <option value="Coordenada UTM(X,Y)">Coordenada UTM(X,Y)</option>
+                            </select>
+                            <input id="refEletricaValor" class="mono-field" style="width: 54%;" placeholder="Código / Coordenada">
                         </div>
 
-                        <label>Ajuste de Fase (Multiplicadores)</label>
-                        <div style="display: flex; gap: 6px;">
-                            <div class="input-inline-group">
-                                <span>Mult.:</span>
-                                <input id="multFase">
+                        <label for="localidade">Localidade*</label>
+                        <input id="localidade" placeholder="Município / Localidade">
+
+                        <label for="protocoloViabilidade">Protocolo Viabilidade (caso exista)</label>
+                        <input id="protocoloViabilidade" class="mono-field" placeholder="Opcional">
+
+                        <label for="tensao">Tensão Base*</label>
+                        <select id="tensao" onchange="calcularCurtos()">
+                            <option value="" disabled selected>Selecione...</option>
+                            <option value="13,8 kV">13,8 kV</option>
+                            <option value="34,5 kV">34,5 kV</option>
+                        </select>
+                    </div>
+                    <div id="infoStatus" class="info">SISTEMA EM MODO DE APROVAÇÃO TÉCNICA (GERAÇÃO DE PARÂMETROS)</div>
+                </div>
+            </div>
+
+            <!-- Card 2: Parâmetros do Protocolo -->
+            <div class="card">
+                <div class="card-header">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA580C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    <span id="tituloCard2">PARÂMETROS DE CURTO-CIRCUITO E PROTEÇÃO</span>
+                </div>
+                <div class="card-body">
+                    
+                    <!-- Conteúdo Aprovado -->
+                    <div id="secaoAprovado" class="campo-condicional ativo">
+                        <div class="form-grid">
+                            <div class="sub-header">IMPEDÂNCIAS EM p.u. (POTÊNCIA BASE: 100 MVA)</div>
+
+                            <label for="r1">Seq. Positiva - R1 (p.u.)*</label>
+                            <input id="r1" class="mono-field" placeholder="0,0000" oninput="calcularCurtos()">
+
+                            <label for="x1">Seq. Positiva - X1 (p.u.)*</label>
+                            <input id="x1" class="mono-field" placeholder="0,0000" oninput="calcularCurtos()">
+
+                            <label for="r0">Seq. Zero - R0 (p.u.)*</label>
+                            <input id="r0" class="mono-field" placeholder="0,0000" oninput="calcularCurtos()">
+
+                            <label for="x0">Seq. Zero - X0 (p.u.)*</label>
+                            <input id="x0" class="mono-field" placeholder="0,0000" oninput="calcularCurtos()">
+
+                            <label for="curtoTrifasico">Curto Trifásico (A)*</label>
+                            <input id="curtoTrifasico" readonly tabindex="-1" placeholder="Calculado automaticamente">
+
+                            <label for="curtoFaseTerra">Curto Fase-Terra (A)*</label>
+                            <input id="curtoFaseTerra" readonly tabindex="-1" placeholder="Calculado automaticamente">
+
+                            <div class="sub-header">PROTEÇÃO A MONTANTE (RELIGADOR)</div>
+
+                            <label for="numReligador">Nº Operacional Religador*</label>
+                            <input id="numReligador" class="mono-field">
+
+                            <label for="oprNum">OPR Nº*</label>
+                            <input id="oprNum" class="mono-field">
+
+                            <label>Ajuste de Fase</label>
+                            <div style="display: flex; gap: 6px;">
+                                <div class="input-inline-group">
+                                    <span>Corrente:</span>
+                                    <input id="corrFase">
+                                </div>
+                                <div class="input-inline-group">
+                                    <span>Curva:</span>
+                                    <input id="curvaFase" list="listaCurvasReligador" placeholder="Ex: C2, 114">
+                                </div>
                             </div>
-                            <div class="input-inline-group">
-                                <span>Add:</span>
-                                <input id="addFase">
+
+                            <label>Ajuste de Fase (Multiplicadores)</label>
+                            <div style="display: flex; gap: 6px;">
+                                <div class="input-inline-group">
+                                    <span>Mult.:</span>
+                                    <input id="multFase">
+                                </div>
+                                <div class="input-inline-group">
+                                    <span>Add:</span>
+                                    <input id="addFase">
+                                </div>
+                            </div>
+
+                            <label>Ajuste de Neutro</label>
+                            <div style="display: flex; gap: 6px;">
+                                <div class="input-inline-group">
+                                    <span>Corrente:</span>
+                                    <input id="corrNeutro">
+                                </div>
+                                <div class="input-inline-group">
+                                    <span>Curva:</span>
+                                    <input id="curvaNeutro" list="listaCurvasReligador" placeholder="Ex: C1, NI">
+                                </div>
+                            </div>
+
+                            <label>Ajuste de Neutro (Multiplicadores)</label>
+                            <div style="display: flex; gap: 6px;">
+                                <div class="input-inline-group">
+                                    <span>Mult.:</span>
+                                    <input id="multNeutro">
+                                </div>
+                                <div class="input-inline-group">
+                                    <span>Add:</span>
+                                    <input id="addNeutro">
+                                </div>
+                            </div>
+
+                            <label>Ajuste de SEF</label>
+                            <div style="display: flex; gap: 6px;">
+                                <div class="input-inline-group">
+                                    <span>Corrente:</span>
+                                    <input id="corrSEF">
+                                </div>
+                                <div class="input-inline-group">
+                                    <span>Tempo:</span>
+                                    <input id="tempoSEF">
+                                </div>
                             </div>
                         </div>
+                        <datalist id="listaCurvasReligador">
+                            <option value="C1"><option value="C2"><option value="C3"><option value="C4">
+                            <option value="NI"><option value="MI"><option value="EI">
+                            <option value="101"><option value="102"><option value="103"><option value="104"><option value="105"><option value="106"><option value="107">
+                            <option value="111"><option value="112"><option value="113"><option value="114"><option value="115"><option value="116"><option value="117"><option value="118"><option value="119"><option value="120"><option value="121"><option value="122">
+                            <option value="131"><option value="132"><option value="133"><option value="134"><option value="135"><option value="136"><option value="137"><option value="138"><option value="139"><option value="140"><option value="141"><option value="142">
+                            <option value="151"><option value="152"><option value="161"><option value="162"><option value="163"><option value="164"><option value="165">
+                            <option value="200"><option value="201"><option value="202">
+                        </datalist>
+                    </div>
 
-                        <label>Ajuste de Neutro</label>
-                        <div style="display: flex; gap: 6px;">
-                            <div class="input-inline-group">
-                                <span>Corrente:</span>
-                                <input id="corrNeutro">
-                            </div>
-                            <div class="input-inline-group">
-                                <span>Curva:</span>
-                                <input id="curvaNeutro">
-                            </div>
-                        </div>
-
-                        <label>Ajuste de Neutro (Multiplicadores)</label>
-                        <div style="display: flex; gap: 6px;">
-                            <div class="input-inline-group">
-                                <span>Mult.:</span>
-                                <input id="multNeutro">
-                            </div>
-                            <div class="input-inline-group">
-                                <span>Add:</span>
-                                <input id="addNeutro">
-                            </div>
-                        </div>
-
-                        <label>Ajuste de SEF</label>
-                        <div style="display: flex; gap: 6px;">
-                            <div class="input-inline-group">
-                                <span>Corrente:</span>
-                                <input id="corrSEF">
-                            </div>
-                            <div class="input-inline-group">
-                                <span>Tempo:</span>
-                                <input id="tempoSEF">
-                            </div>
+                    <!-- Conteúdo Reprovado -->
+                    <div id="secaoReprovado" class="campo-condicional">
+                        <label style="font-weight:800; color:var(--copel-blue-dark); margin-bottom: 4px;">Selecione os motivos do indeferimento:</label>
+                        <div class="reprovacao-list">
+                            <label class="reprovacao-item">
+                                <input type="checkbox" class="chk-motivo" value="Não foi possível localizar o ponto de conexão informado.">
+                                <span>Não foi possível localizar o ponto de conexão informado.</span>
+                            </label>
+                            <label class="reprovacao-item">
+                                <input type="checkbox" class="chk-motivo" value="A planta de situação deve atender a NTC 900100, item 7.1.">
+                                <span>A planta de situação deve atender a NTC 900100, item 7.1.</span>
+                            </label>
+                            <label class="reprovacao-item">
+                                <input type="checkbox" class="chk-motivo" value="As coordenadas devem estar no formato de sistema UTM.">
+                                <span>As coordenadas devem estar no formato de sistema UTM.</span>
+                            </label>
+                            <label class="reprovacao-item">
+                                <input type="checkbox" class="chk-motivo" value="Há divergência entre as informações da planta de situação e o Formulário de Solicitação de Estudo de Disponibilidade do Sistema.">
+                                <span>Há divergência entre as informações da planta de situação e o Formulário.</span>
+                            </label>
+                            <label class="reprovacao-item">
+                                <input type="checkbox" class="chk-motivo" value="Os acessantes de carga (tensão de 69 e 138 kV) devem tramitar sua ligação pelo sistema CAW, disponível em www.copel.com/cawweb .">
+                                <span>Acessantes de carga (69 e 138 kV) devem tramitar pelo sistema CAW.</span>
+                            </label>
+                            <label class="reprovacao-item">
+                                <input type="checkbox" class="chk-motivo" value="O pedido de viabilidade/impedância deve ser solicitado na tensão de 34,5 kV, com os documentos e desenhos atualizados, pois não há disponibilidade para a tensão de 13,8 kV no local indicado.">
+                                <span>Pedido deve ser na tensão de 34,5 kV (sem disponibilidade em 13,8 kV).</span>
+                            </label>
                         </div>
                     </div>
-                </div>
 
-                <!-- Conteúdo Reprovado -->
-                <div id="secaoReprovado" class="campo-condicional">
-                    <label style="font-weight:700; margin-bottom: 6px;">Selecione os motivos do indeferimento:</label>
-                    <div class="reprovacao-list">
-                        <label class="reprovacao-item">
-                            <input type="checkbox" class="chk-motivo" value="Não foi possível localizar o ponto de conexão informado.">
-                            <span>Não foi possível localizar o ponto de conexão informado.</span>
-                        </label>
-                        <label class="reprovacao-item">
-                            <input type="checkbox" class="chk-motivo" value="A planta de situação deve atender a NTC 900100, item 7.1.">
-                            <span>A planta de situação deve atender a NTC 900100, item 7.1.</span>
-                        </label>
-                        <label class="reprovacao-item">
-                            <input type="checkbox" class="chk-motivo" value="As coordenadas devem estar no formato de sistema UTM.">
-                            <span>As coordenadas devem estar no formato de sistema UTM.</span>
-                        </label>
-                        <label class="reprovacao-item">
-                            <input type="checkbox" class="chk-motivo" value="Há divergência entre as informações da planta de situação e o Formulário de Solicitação de Estudo de Disponibilidade do Sistema.">
-                            <span>Há divergência entre as informações da planta de situação e o Formulário.</span>
-                        </label>
-                        <label class="reprovacao-item">
-                            <input type="checkbox" class="chk-motivo" value="Os acessantes de carga (tensão de 69 e 138 kV) devem tramitar sua ligação pelo sistema CAW, disponível em www.copel.com/cawweb .">
-                            <span>Acessantes de carga (69 e 138 kV) devem tramitar pelo sistema CAW.</span>
-                        </label>
-                        <label class="reprovacao-item">
-                            <input type="checkbox" class="chk-motivo" value="O pedido de viabilidade/impedância deve ser solicitado na tensão de 34,5 kV, com os documentos e desenhos atualizados, pois não há disponibilidade para a tensão de 13,8 kV no local indicado.">
-                            <span>Pedido deve ser na tensão de 34,5 kV (sem disponibilidade em 13,8 kV).</span>
-                        </label>
-                    </div>
                 </div>
-
             </div>
         </div>
-    </div>
 
-    <!-- Bloco de Saída do Parecer -->
-    <div class="parecer">
-        <div class="parecer-header">
-            <div class="parecer-titulo">TEXTO FINAL DO PARECER TÉCNICO GERADO</div>
+        <!-- Bloco de Saída do Parecer -->
+        <div class="parecer">
+            <div class="parecer-header">
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA580C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                <span>TEXTO FINAL DO PARECER TÉCNICO GERADO</span>
+            </div>
+            <textarea id="resultado" placeholder="O texto gerado do parecer aparecerá aqui..."></textarea>
             <div class="botoes">
-                <button onclick="gerarParecer()">Gerar Parecer</button>
-                <button class="btn-secondary" onclick="copiarParecer()">Copiar Texto</button>
-                <button class="btn-danger" onclick="limparDados()">Limpar Campos</button>
+                <button type="button" class="btn-primary" onclick="gerarParecer()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
+                    <span>Gerar Parecer</span>
+                </button>
+                <button type="button" class="btn-secondary" onclick="copiarParecer()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                    <span>Copiar Texto</span>
+                </button>
+                <button type="button" class="btn-danger" onclick="limparDados()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                    <span>Limpar Campos</span>
+                </button>
             </div>
         </div>
-        <textarea id="resultado" placeholder="O texto gerado do parecer aparecerá aqui..."></textarea>
     </div>
 
-    <div class="footer-credits">Desenvolvido por Jose Eduardo Silva Dias - Registro: 51407 - Análise de Projetos</div>
-</div>
-
-<!-- Elemento de aviso flutuante -->
-<div id="toastAviso" class="toast">Texto copiado para a área de transferência!</div>
+    <!-- Rodapé Corporativo Padrão CAP -->
+    <footer>
+        <div class="app-footer-inner">
+            <span class="app-ft-brand">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h6v6H4V4zm10 0h6v6h-6V4zM4 14h6v6H4v-6zm10 0h6v6h-6v-6z" opacity=".35"/><path d="M11 2l3 7h-6l3-7zm0 20l-3-7h6l-3 7zM2 11l7-3v6l-7-3zm20 0l-7 3V8l7 3z"/></svg>
+                COPEL &bull; Pura Energia
+            </span>
+            <p>Desenvolvido por Jose Eduardo Silva Dias &mdash; Registro: 51407 &bull; Análise de Projetos da Medição</p>
+        </div>
+    </footer>
 
 <script>
+// Endpoint de integração com Power Automate / Office 365 (preencher quando o fluxo estiver publicado)
+const POWER_AUTOMATE_URL = "https://default9b60158ed4554e80aa7c17cd9ffce6.ba.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/efcc40ebf65f4f2d974ec805c3b21d8d/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=oKceRinh6bfYuwdIQf2FygDn0HtxCAjSpXBUIFyH1yo";
+
 // Converte número com vírgula para float
 function parseNumero(valor) {
     if (!valor) return NaN;
@@ -335,18 +1110,6 @@ function formatar4Casas(valor) {
 function formatarAmpere(valor) {
     if (isNaN(valor) || !isFinite(valor)) return "";
     return Math.round(valor).toString();
-}
-
-// Exibe notificação rápida sem bloqueio
-let toastTimeout;
-function mostrarAviso(mensagem) {
-    const toast = document.getElementById("toastAviso");
-    toast.textContent = mensagem;
-    toast.classList.add("show");
-    clearTimeout(toastTimeout);
-    toastTimeout = setTimeout(() => {
-        toast.classList.remove("show");
-    }, 2500);
 }
 
 // Cálculo das correntes de curto com base em p.u. (Sbase = 100 MVA)
@@ -399,6 +1162,192 @@ function calcularCurtos() {
     }
 }
 
+// Normaliza números/códigos longos (14+ dígitos) vindos do Excel Online (evita notação científica ou sufixo .0)
+function normalizarDigitosPlanilha(val) {
+    if (val === undefined || val === null) return "";
+    let s = String(val).trim();
+    if (!s) return "";
+    if (typeof val === "number" && Number.isFinite(val)) {
+        return Math.trunc(val).toFixed(0).replace(/\D/g, "");
+    }
+    if (/^[+-]?\d+(?:[.,]\d+)?e[+-]?\d+$/i.test(s)) {
+        const n = Number(s.replace(",", "."));
+        if (Number.isFinite(n)) {
+            try {
+                return BigInt(Math.round(n)).toString().replace(/\D/g, "");
+            } catch (e) {
+                return n.toFixed(0).replace(/\D/g, "");
+            }
+        }
+    }
+    s = s.replace(/[.,]0+$/, "");
+    return s.replace(/\D/g, "");
+}
+
+// Compara dois códigos numéricos (UC ou Protocolo SS), tratando conversão numérica de 14+ dígitos do Excel
+function codigosPlanilhaIguais(valPlanilha, valBusca) {
+    const a = normalizarDigitosPlanilha(valPlanilha);
+    const b = normalizarDigitosPlanilha(valBusca);
+    if (!a || !b) return false;
+    if (a === b) return true;
+    const aSemZero = a.replace(/^0+/, "") || "0";
+    const bSemZero = b.replace(/^0+/, "") || "0";
+    if (aSemZero === bSemZero) return true;
+    // Caso o Excel tenha convertido número de 16+ dígitos perdendo precisão nos últimos dígitos (IEEE 754)
+    if (a.length >= 15 && b.length === a.length && a.slice(0, 15) === b.slice(0, 15)) {
+        const na = Number(a), nb = Number(b);
+        if (Number.isFinite(na) && Number.isFinite(nb) && na === nb) return true;
+    }
+    return false;
+}
+
+// Formata decimal vindo do Excel Online (caso venha como número com ponto decimal, ex: 0.0845 -> "0,0845")
+function formatarCampoDecimalPlanilha(val) {
+    if (val === undefined || val === null || String(val).trim() === "") return "";
+    if (typeof val === "number" && Number.isFinite(val)) {
+        return String(val).replace(".", ",");
+    }
+    const s = String(val).trim();
+    if (/^-?\d+\.\d+$/.test(s)) return s.replace(".", ",");
+    return s;
+}
+
+// Preenche o formulário a partir de um registro retornado da planilha Office 365
+function preencherFormularioDaPlanilha(dados) {
+    if (!dados) return;
+    document.getElementById("statusSolicitacao").value = "APROVADO";
+    atualizarCampos();
+
+    const ssLimpo = normalizarDigitosPlanilha(dados.protocoloSS ?? dados.protocolo);
+    const ucLimpa = normalizarDigitosPlanilha(dados.numUC ?? dados.uc);
+    const viabBruto = dados.protocoloViabilidade !== undefined && dados.protocoloViabilidade !== null ? String(dados.protocoloViabilidade).trim() : "";
+    const viabFormatado = /^[+-]?\d+(?:[.,]\d+)?e[+-]?\d+$/i.test(viabBruto) ? normalizarDigitosPlanilha(viabBruto) : viabBruto.replace(/\.0+$/, "");
+
+    const mapCampos = {
+        protocoloSS: ssLimpo,
+        numUC: ucLimpa,
+        localidade: dados.localidade ?? "",
+        protocoloViabilidade: viabFormatado,
+        r1: formatarCampoDecimalPlanilha(dados.r1),
+        x1: formatarCampoDecimalPlanilha(dados.x1),
+        r0: formatarCampoDecimalPlanilha(dados.r0),
+        x0: formatarCampoDecimalPlanilha(dados.x0),
+        numReligador: dados.numReligador !== undefined && dados.numReligador !== null ? String(dados.numReligador).replace(/\.0+$/, "") : "",
+        oprNum: dados.oprNum !== undefined && dados.oprNum !== null ? String(dados.oprNum).replace(/\.0+$/, "") : "",
+        corrFase: formatarCampoDecimalPlanilha(dados.corrFase),
+        curvaFase: dados.curvaFase !== undefined && dados.curvaFase !== null ? String(dados.curvaFase).replace(/\.0+$/, "") : "",
+        multFase: formatarCampoDecimalPlanilha(dados.multFase),
+        addFase: formatarCampoDecimalPlanilha(dados.addFase),
+        corrNeutro: formatarCampoDecimalPlanilha(dados.corrNeutro),
+        curvaNeutro: dados.curvaNeutro !== undefined && dados.curvaNeutro !== null ? String(dados.curvaNeutro).replace(/\.0+$/, "") : "",
+        multNeutro: formatarCampoDecimalPlanilha(dados.multNeutro),
+        addNeutro: formatarCampoDecimalPlanilha(dados.addNeutro),
+        corrSEF: formatarCampoDecimalPlanilha(dados.corrSEF),
+        tempoSEF: formatarCampoDecimalPlanilha(dados.tempoSEF)
+    };
+
+    Object.keys(mapCampos).forEach(id => {
+        const el = document.getElementById(id);
+        if (el && mapCampos[id] !== undefined && mapCampos[id] !== null) {
+            el.value = mapCampos[id];
+        }
+    });
+
+    if (dados.tipoRefEletrica) document.getElementById("tipoRefEletrica").value = dados.tipoRefEletrica;
+    if (dados.refEletricaValor !== undefined && dados.refEletricaValor !== null) {
+        document.getElementById("refEletricaValor").value = String(dados.refEletricaValor).replace(/\.0+$/, "");
+    }
+    if (dados.tensao) {
+        const tSel = document.getElementById("tensao");
+        tSel.value = dados.tensao.toString().includes("34") ? "34,5 kV" : "13,8 kV";
+    }
+
+    calcularCurtos();
+}
+
+// Extrai e filtra a linha mais recente retornada por "Listar linhas presentes em uma tabela" (Power Automate)
+function extrairLinhaPlanilha(raw, ucAlvo) {
+    if (!raw) return null;
+    if (typeof raw === "string") {
+        try { raw = JSON.parse(raw); } catch (e) { return null; }
+    }
+    if (!raw || typeof raw !== "object") return null;
+    if (raw.error || raw.status === 404 || raw.statusCode === 404) return null;
+
+    // Localiza o array de linhas (raw.value, raw.body.value ou array direto)
+    const lista = Array.isArray(raw) ? raw
+        : Array.isArray(raw.value) ? raw.value
+        : (raw.body && Array.isArray(raw.body.value)) ? raw.body.value
+        : (raw.body && Array.isArray(raw.body)) ? raw.body
+        : null;
+
+    if (lista) {
+        if (lista.length === 0) return null;
+        if (ucAlvo !== undefined && ucAlvo !== null && String(ucAlvo).trim() !== "") {
+            const filtradas = lista.filter(item => item && typeof item === "object" && codigosPlanilhaIguais(item.numUC ?? item.uc, ucAlvo));
+            return filtradas.length > 0 ? filtradas[filtradas.length - 1] : null;
+        }
+        return lista[lista.length - 1];
+    }
+
+    // Fallback caso o fluxo retorne um único objeto diretamente
+    const obj = (raw.body && typeof raw.body === "object" && !Array.isArray(raw.body)) ? raw.body : raw;
+    if (obj.protocoloSS !== undefined || obj.numUC !== undefined || obj.r1 !== undefined) {
+        if (ucAlvo && !codigosPlanilhaIguais(obj.numUC ?? obj.uc, ucAlvo)) return null;
+        return obj;
+    }
+    return null;
+}
+
+// Busca parâmetros na planilha Office 365 pelo Número da UC
+async function buscarImpedanciasPorUC() {
+    const uc = document.getElementById("buscaPlanilhaUC").value.trim();
+    const boxAviso = document.getElementById("avisoBuscaUC");
+    const txtAviso = document.getElementById("avisoBuscaUCTexto");
+
+    if (!uc) {
+        alert("Digite o Número da UC para realizar a busca na planilha.");
+        document.getElementById("buscaPlanilhaUC").focus();
+        return;
+    }
+
+    boxAviso.className = "uc-search-feedback ativo";
+    txtAviso.textContent = `Consultando UC ${uc} na planilha Office 365...`;
+
+    try {
+        const resp = await fetch(POWER_AUTOMATE_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ acao: "buscar_por_uc", numUC: uc })
+        });
+
+        if (resp.status === 404 || resp.status === 502) {
+            boxAviso.className = "uc-search-feedback ativo erro";
+            txtAviso.textContent = `Nenhum registro encontrado na planilha para a UC ${uc}.`;
+            return;
+        }
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+
+        const raw = await resp.json();
+        const dados = extrairLinhaPlanilha(raw, uc);
+
+        if (!dados) {
+            boxAviso.className = "uc-search-feedback ativo erro";
+            txtAviso.textContent = `Nenhum registro encontrado na planilha para a UC ${uc}.`;
+            return;
+        }
+
+        preencherFormularioDaPlanilha(dados);
+        const ssExibicao = normalizarDigitosPlanilha(dados.protocoloSS ?? dados.protocolo) || "—";
+        boxAviso.className = "uc-search-feedback ativo sucesso";
+        txtAviso.textContent = `Dados da UC ${uc} (Protocolo SS: ${ssExibicao} | Localidade: ${dados.localidade || "—"}) importados com sucesso!`;
+    } catch (err) {
+        console.error(err);
+        boxAviso.className = "uc-search-feedback ativo erro";
+        txtAviso.textContent = `Não foi possível localizar a UC ${uc} na planilha (ou registro inexistente).`;
+    }
+}
+
 // Alterna a interface entre Aprovado e Reprovado
 function atualizarCampos() {
     const status = document.getElementById("statusSolicitacao").value;
@@ -424,9 +1373,43 @@ function atualizarCampos() {
     }
 }
 
-// Validações e montagem do parecer final com validação obrigatória da Tensão Base
+// Monta objeto padronizado para envio futuro ao Power Automate / Office 365
+function montarPayloadPlanilha() {
+    return {
+        acao: "salvar",
+        dataHora: new Date().toLocaleString("pt-BR"),
+        protocoloSS: document.getElementById("protocoloSS").value.trim(),
+        numUC: document.getElementById("numUC").value.trim(),
+        tipoRefEletrica: document.getElementById("tipoRefEletrica").value,
+        refEletricaValor: document.getElementById("refEletricaValor").value.trim(),
+        localidade: document.getElementById("localidade").value.trim(),
+        protocoloViabilidade: document.getElementById("protocoloViabilidade").value.trim(),
+        tensao: document.getElementById("tensao").value,
+        r1: document.getElementById("r1").value.trim(),
+        x1: document.getElementById("x1").value.trim(),
+        r0: document.getElementById("r0").value.trim(),
+        x0: document.getElementById("x0").value.trim(),
+        curtoTrifasico: document.getElementById("curtoTrifasico").value.trim(),
+        curtoFaseTerra: document.getElementById("curtoFaseTerra").value.trim(),
+        numReligador: document.getElementById("numReligador").value.trim(),
+        oprNum: document.getElementById("oprNum").value.trim(),
+        corrFase: document.getElementById("corrFase").value.trim(),
+        curvaFase: document.getElementById("curvaFase").value.trim(),
+        multFase: document.getElementById("multFase").value.trim(),
+        addFase: document.getElementById("addFase").value.trim(),
+        corrNeutro: document.getElementById("corrNeutro").value.trim(),
+        curvaNeutro: document.getElementById("curvaNeutro").value.trim(),
+        multNeutro: document.getElementById("multNeutro").value.trim(),
+        addNeutro: document.getElementById("addNeutro").value.trim(),
+        corrSEF: document.getElementById("corrSEF").value.trim(),
+        tempoSEF: document.getElementById("tempoSEF").value.trim()
+    };
+}
+
+// Validações e montagem do parecer final com validação obrigatória da Tensão Base e Protocolo (SS)
 function gerarParecer() {
     const status = document.getElementById("statusSolicitacao").value;
+    const protocoloSS = document.getElementById("protocoloSS").value.trim();
     let texto = "";
 
     if (status === "APROVADO") {
@@ -435,6 +1418,7 @@ function gerarParecer() {
         const tensao = document.getElementById("tensao").value;
 
         const obrigatorios = [
+            { id: "protocoloSS", msg: "Informe o número do Protocolo (SS) (Ex: 20266508375047)." },
             { id: "refEletricaValor", msg: "Informe o valor do Nº Referência Elétrica Copel." },
             { id: "localidade", msg: "Informe a Localidade." }
         ];
@@ -491,6 +1475,9 @@ function gerarParecer() {
 
         // Montagem do bloco de Localização
         texto += `DADOS DE LOCALIZAÇÃO\n`;
+        if (protocoloSS !== "") {
+            texto += `Protocolo (SS):   ${protocoloSS}\n`;
+        }
         if (numUC !== "") {
             texto += `Unidade Consumidora (UC):   ${numUC}\n`;
         }
@@ -518,6 +1505,31 @@ function gerarParecer() {
         texto += `Ajuste de neutro:   Corrente: ${corrNeutro}A   ;   Curva: ${curvaNeutro}   ;   Mult.: ${multNeutro}   ;   Add: ${addNeutro}\n`;
         texto += `Ajuste de SEF:   Corrente: ${corrSEF}A   ;   Tempo: ${tempoSEF}s`;
 
+        // Envia automaticamente os parâmetros aprovados para a planilha Office 365 via Power Automate
+        if (POWER_AUTOMATE_URL) {
+            const boxAviso = document.getElementById("avisoBuscaUC");
+            const txtAviso = document.getElementById("avisoBuscaUCTexto");
+            boxAviso.className = "uc-search-feedback ativo";
+            txtAviso.textContent = `Salvando Protocolo SS ${protocoloSS} na planilha Office 365...`;
+
+            fetch(POWER_AUTOMATE_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(montarPayloadPlanilha())
+            }).then(resp => {
+                if (resp.ok) {
+                    boxAviso.className = "uc-search-feedback ativo sucesso";
+                    txtAviso.textContent = `Protocolo SS ${protocoloSS} salvo com sucesso na planilha Office 365! Já disponível para importação no CAP.`;
+                } else {
+                    throw new Error("HTTP " + resp.status);
+                }
+            }).catch(err => {
+                console.error("Erro ao sincronizar com planilha:", err);
+                boxAviso.className = "uc-search-feedback ativo erro";
+                txtAviso.textContent = `Parecer gerado na tela, mas houve falha ao gravar na planilha Office 365 (${err.message}).`;
+            });
+        }
+
     } else {
         const selecionados = Array.from(document.querySelectorAll(".chk-motivo:checked")).map(c => c.value);
 
@@ -538,15 +1550,15 @@ function gerarParecer() {
     document.getElementById("resultado").value = texto;
 }
 
-// Copiar para área de transferência sem exigir clique em OK
+// Copiar para área de transferência
 function copiarParecer() {
     const textarea = document.getElementById("resultado");
     if (!textarea.value) {
-        mostrarAviso("Gere o parecer antes de copiar.");
+        alert("Gere o parecer antes de copiar.");
         return;
     }
     navigator.clipboard.writeText(textarea.value);
-    mostrarAviso("Texto copiado para a área de transferência!");
+    alert("Parecer copiado para a área de transferência.");
 }
 
 // Limpar formulários
@@ -560,6 +1572,7 @@ function limparDados() {
     });
     document.querySelectorAll("select").forEach(select => select.selectedIndex = 0);
     document.getElementById("resultado").value = "";
+    document.getElementById("avisoBuscaUC").classList.remove("ativo");
     atualizarCampos();
 }
 
